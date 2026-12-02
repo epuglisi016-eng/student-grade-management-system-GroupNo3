@@ -53,14 +53,20 @@ public class StudentGradeManagementSystem {
         return count;
     }
 
-    //DISPLAY STUDENTS AND GRADES
-    public static void displayStudents(String[] names, int[] grades, int count) {
-        //Check if there are students
-
-        //Display each students information
-
-
+//DISPLAY STUDENTS AND GRADES
+public static void displayStudents(String[] names, int[] grades, int count) {
+    //Check if there are students
+    if (count == 0) {
+        System.out.println("No students have been added.");
+        return;
     }
+    //Display each student's information
+    System.out.println("\n----- STUDENT GRADES -----");
+
+    for (int i = 0; i < count; i++) {
+        System.out.println(names[i] + ": " + grades[i]);
+    }
+}
     //FIND A STUDENTS GRADE
     public static void findStudent(Scanner input, String[] names, int[] grades, int count) {
         //Check if there are students
@@ -71,14 +77,22 @@ public class StudentGradeManagementSystem {
 
         //Display a message if student is not found
     }
-    //CLASS AVERAGE
-    public static void calculateAverage(int[] grades, int count) {
-        //Check if there are students
-
-        //Add all of the grades together
-
-        //Divide that number by the amount of students within the array
+   //CLASS AVERAGE
+public static void calculateAverage(int[] grades, int count) {
+    //Check if there are students
+    if (count == 0) {
+        System.out.println("No students have been added.");
+        return;
     }
+    //Add all of the grades together
+    int total = 0;
+    for (int i = 0; i < count; i++) {
+        total += grades[i];
+    }
+    //Calculate and display the class average
+    double average = (double) total / count;
+    System.out.printf("Class average: %.2f%n", average);
+}
     //HIGHEST AND LOWEST GRADES
     public static void findHighestLowest(String[] names, int[] grades, int count) {
         //Check if there are students
