@@ -71,12 +71,31 @@ public static void displayStudents(String[] names, int[] grades, int count) {
     public static void findStudent(Scanner input, String[] names, int[] grades, int count) {
         //Check if there are students
 
+    if (count == 0) {
+        System.out.println("No students have been added.");
+        return;
+    }
         //Ask for students name
 
-        //Search for student in the array
-
-        //Display a message if student is not found
+    System.out.print("Enter student name to search: ");
+    String searchName = input.nextLine();
+     // Search for student in the array
+    boolean found = false;
+      
+    for (int i = 0; i < count; i++) {
+        if (names[i].equalsIgnoreCase(searchName)) {
+            System.out.println("Student found!");
+            System.out.println("Name: " + names[i]);
+            System.out.println("Grade: " + grades[i]);
+            found = true;
+            break;
+        }
     }
+      // Display a message if student is not found
+    if (!found) {
+        System.out.println("Student not found.");
+    }
+}
    //CLASS AVERAGE
 public static void calculateAverage(int[] grades, int count) {
     //Check if there are students
@@ -95,14 +114,40 @@ public static void calculateAverage(int[] grades, int count) {
 }
     //HIGHEST AND LOWEST GRADES
     public static void findHighestLowest(String[] names, int[] grades, int count) {
-        //Check if there are students
-
-        //Assume the first student has the highest and lowest grade
-
-        //Compare all of the students in order to find the true highest and lowest
-
-        //Display the highest and lowest grades
+        // Check if there are students
+    if (count == 0) {
+        System.out.println("No students have been added.");
+        return;
     }
+
+    // Assume the first student has the highest and lowest grade
+    int highest = grades[0];
+    int lowest = grades[0];
+
+    int highestIndex = 0;
+    int lowestIndex = 0;
+
+    // Compare all students to find the highest and lowest
+    for (int i = 1; i < count; i++) {
+
+        if (grades[i] > highest) {
+            highest = grades[i];
+            highestIndex = i;
+        }
+
+        if (grades[i] < lowest) {
+            lowest = grades[i];
+            lowestIndex = i;
+        }
+    }
+
+    // Display the highest and lowest grades
+    System.out.println("Highest Grade: " + highest);
+    System.out.println("Student Name: " + names[highestIndex]);
+
+    System.out.println("Lowest Grade: " + lowest);
+    System.out.println("Student Name: " + names[lowestIndex]);
+}
     public static void main(String[] args) {
         //Create scanner object
         Scanner input = new Scanner(System.in);
