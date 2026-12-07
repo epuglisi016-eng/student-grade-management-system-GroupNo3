@@ -180,6 +180,7 @@ public static void calculateAverage(int[] grades, int count) {
             System.out.print("Enter your choice: ");
             choice = input.nextInt();
             input.nextLine();
+            System.out.println();
 
             //Use a switch statement to determine which choice the user made
             switch (choice) {
