@@ -10,9 +10,12 @@ public class StudentGradeManagementSystem {
             return count;
         }
 
-        //Ask for student name
-        System.out.print("Enter student name: ");
-        String name = input.nextLine();
+        //Ask for student name until a valid string is entered
+        String name;
+        do {
+            System.out.print("Enter student name: ");
+            name = input.nextLine();
+        } while (!name.matches("[a-zA-Z ]+")); //keeps asking for a name till a valid String is given
 
         //Ask for student grade
         int grade;
@@ -177,9 +180,12 @@ public static void calculateAverage(int[] grades, int count) {
             System.out.println("6. Exit");
 
             //Ask user for menu selection
-            System.out.print("Enter your choice: ");
-            choice = input.nextInt();
-            input.nextLine();
+            String menuChoice;
+            do {
+                System.out.print("Enter your choice: ");
+                menuChoice = input.nextLine();
+            } while (!menuChoice.matches("[0-9]+"));
+            choice = Integer.parseInt(menuChoice);
             System.out.println();
 
             //Use a switch statement to determine which choice the user made
